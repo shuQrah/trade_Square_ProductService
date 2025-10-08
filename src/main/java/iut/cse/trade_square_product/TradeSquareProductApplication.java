@@ -1,0 +1,13 @@
+package iut.cse.trade_square_product;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class TradeSquareProductApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(TradeSquareProductApplication.class, args);
+    }
+
+}
