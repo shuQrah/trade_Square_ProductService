@@ -15,11 +15,15 @@ public class ProductController {
     final ProductService productService;
     @PostMapping("/new")
     public String newProduct(@RequestBody Product product) {
-        System.out.println("got new prduct request");
-        return productService.save(product);
+        System.out.println("got new prduct request from" + product.getSellerName());
+        String res = productService.save(product);
+        System.out.println("Returning " + res);
+        return res;
     }
-    public List<Product> getProducts(@RequestParam(required = false) int count) {
 
-        return productService.getProducts(count);
+    @GetMapping("/")
+    public List<Product> getProducts(@RequestParam(required = false) String query, @RequestParam(required = false) String category, @RequestParam(required = false) String sort) {
+        System.out.println("got getProducts request with params:" + query + " " + category + " " + sort);
+        return productService.getProducts(query ,category, sort);
     }
 }
